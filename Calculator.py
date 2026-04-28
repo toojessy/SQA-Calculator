@@ -1,17 +1,27 @@
 import math
 class Calculator:
-"""Performs arithmetic operations. Raises typed exceptions for invalid
-inputs."""
-SQA Final Project — Part 4 — Code Implementation | Page 3 of 3
-def add(self, a: float, b: float) -> float: ...
-def subtract(self, a: float, b: float) -> float: ...
-def multiply(self, a: float, b: float) -> float: ...
-def divide(self, a: float, b: float) -> float: ... #
-ZeroDivisionError if b == 0
-def power(self, base: float, exp: float) -> float: ...
-def square_root(self, a: float) -> float: ... # ValueError
-if a < 0
-def modulus(self, a: float, b: float) -> float: ... #
-ZeroDivisionError if b == 0
-def floor_divide(self, a: float, b: float) -> float: ... #
-ZeroDivisionError if b == 0
+    """Performs arithmetic operations. Raises typed exceptions for invalid inputs."""
+    def add(self, a: float, b: float) -> float:
+        return a + b;
+    def subtract(self, a: float, b: float) -> float: 
+        return a - b;
+    def multiply(self, a: float, b: float) -> float:
+        return a * b;
+    def divide(self, a: float, b: float) -> float: 
+        if b == 0:
+            raise ZeroDivisionError("Can't divide by zero.")
+        return a / b;
+    def power(self, base: float, exp: float) -> float: 
+        return math.pow(base, exp);
+    def square_root(self, a: float) -> float: 
+        if a < 0:
+            raise ValueError("Can't square root a negative number.")
+        return math.hypot(a, 0);
+    def modulus(self, a: float, b: float) -> float: 
+        if b == 0:
+            raise ZeroDivisionError("Can't calculate modulus with zero.")
+        return a % b;
+    def floor_divide(self, a: float, b: float) -> float: 
+        if b == 0:
+            raise ZeroDivisionError("Can't floor divide by zero.")
+        return a // b;
